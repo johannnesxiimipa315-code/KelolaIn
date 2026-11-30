@@ -1,4 +1,4 @@
-<x-layout title="Ringkasan | KelolaIn">
+<x-layout title="Dashboard | KelolaIn">
     <div class="dashboard-page">
         <div class="dashboard-topbar">
             <div>
