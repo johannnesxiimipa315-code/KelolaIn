@@ -50,10 +50,26 @@ class AnalyticsController extends Controller
         $allCategories = $incomeByCategory->concat($expenseByCategory)->sortByDesc('total')->values();
         $totalAll = $allCategories->sum('total');
 
+        // Build conic-gradient string for donut chart (BCA-style)
+        $donutSlices = '';
+        if ($totalAll > 0) {
+            $stops = [];
+            $sum = 0;
+            foreach ($allCategories->take(8) as $index => $category) {
+                $pct = ($category['total'] / $totalAll) * 100;
+                $color = $category['jenis'] === 'pemasukan'
+                    ? ($index === 0 ? '#2764e8' : ($index === 1 ? '#79a8f5' : ($index === 2 ? '#b8cff6' : '#e8eef8')))
+                    : ($index === 0 ? '#16866d' : ($index === 1 ? '#34a853' : ($index === 2 ? '#66bb6a' : '#a5d6a7')));
+                $stops[] = "{$color} {$sum}% " . ($sum + $pct) . '%';
+                $sum += $pct;
+            }
+            $donutSlices = implode(', ', $stops);
+        }
+
         return view('analytics', compact(
             'month', 'year', 'income', 'expense',
             'monthly', 'expenseByCategory', 'incomeByCategory',
-            'allCategories', 'totalAll'
+            'allCategories', 'totalAll', 'donutSlices'
         ));
     }
 }

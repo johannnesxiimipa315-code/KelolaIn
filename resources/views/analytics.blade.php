@@ -25,7 +25,7 @@
             <section class="panel category-panel">
                 <div class="panel-heading"><div><span class="panel-label">Komposisi</span><h2>Semua kategori (pemasukan & pengeluaran)</h2></div></div>
                 <div class="donut-wrap">
-                    <div class="donut-chart" role="img" aria-label="Grafik komposisi semua kategori" style="--donut-slices: {{ $allCategories->reduce(function ($carry, $category, $index) use ($totalAll) { $pct = $totalAll > 0 ? ($category['total'] / $totalAll) * 100 : 0; $color = $category['jenis'] === 'pemasukan' ? ($index === 0 ? '#2764e8' : ($index === 1 ? '#79a8f5' : ($index === 2 ? '#b8cff6' : '#e8eef8'))) : ($index === 0 ? '#16866d' : ($index === 1 ? '#34a853' : ($index === 2 ? '#66bb6a' : '#a5d6a7'))); $prev = $carry['sum'] ?? 0; $carry['sum'] = $prev + $pct; $carry['stops'][] = "{$color} {$prev}% {$carry['sum']}%"; return $carry; }, ['sum' => 0, 'stops' => []])['stops']->join(', ') }};">
+                    <div class="donut-chart" role="img" aria-label="Grafik komposisi semua kategori" style="--donut-slices: {{ $donutSlices }};">
                         <span class="donut-total">Rp {{ number_format($totalAll, 0, ',', '.') }}<small>Total</small></span>
                     </div>
                     <div class="category-legend">
