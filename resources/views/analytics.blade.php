@@ -4,7 +4,7 @@
             <div>
                 <p class="eyebrow">Analitik keuangan</p>
                 <h1>Pola pemasukan & pengeluaran.</h1>
-                <p class="page-lead">Tinjau tren bulanan dan komposisi kategori untuk memahami pola keuangan.</p>
+                <p class="page-lead">Tinjau tren bulanan dan komposisi kategori untuk memahami pola keuangan. Grafik arus kas menampilkan perbandingan pemasukan versus pengeluaran per bulan. Donut chart menggambarkan proporsi setiap kategori terhadap total transaksi.</p>
             </div>
             <a class="secondary-action" href="{{ route('dashboard') }}">Kembali ke dashboard</a>
         </div>

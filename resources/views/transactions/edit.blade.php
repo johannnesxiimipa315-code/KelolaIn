@@ -1,7 +1,7 @@
 <x-layout title="Edit Transaksi | KelolaIn">
     <div class="dashboard-page transaction-page">
         <div class="dashboard-topbar">
-            <div><p class="eyebrow">Catatan transaksi</p><h1>Edit transaksi.</h1><p class="page-lead">Perbarui informasi transaksi yang dipilih.</p></div>
+            <div><p class="eyebrow">Catatan transaksi</p><h1>Edit transaksi.</h1><p class="page-lead">Perbarui informasi transaksi yang dipilih sesuai kebutuhan. Anda dapat mengubah kategori, jumlah, tanggal, dan keterangan. Perubahan akan langsung tercermin pada ringkasan dan analitik.</p></div>
             <a class="secondary-action" href="{{ route('transactions.index', ['month' => $transaction->tanggal->month, 'year' => $transaction->tanggal->year]) }}">Kembali ke daftar</a>
         </div>
 

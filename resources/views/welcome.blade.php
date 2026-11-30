@@ -19,7 +19,7 @@
             <div class="landing-copy">
                 <p class="eyebrow">Keuangan pribadi, lebih terarah</p>
                 <h1>Keuangan lebih mudah dipahami saat seluruhnya tercatat.</h1>
-                <p class="landing-lead">Kelola pemasukan, pengeluaran, dan saldo pribadi dalam satu platform yang terstruktur dan mudah digunakan.</p>
+                <p class="landing-lead">Kelola pemasukan, pengeluaran, dan saldo pribadi dalam satu platform yang terstruktur dan mudah digunakan. Fitur pencatatan transaksi, manajemen kategori, dan analitik visual membantu Anda memutuskan dengan lebih bijak. Mulai hari ini untuk mengendalikan keuangan dengan tenang.</p>
                 <div class="landing-actions"><a class="primary-action" href="{{ route('register') }}">Mulai mencatat</a><a class="secondary-action" href="#fitur">Lihat fitur</a></div>
             </div>
             <div class="landing-illustration" role="img" aria-label="Ilustrasi seseorang sedang memeriksa ringkasan keuangan pribadi">

@@ -2,7 +2,7 @@
     <section class="auth-card">
         <p class="eyebrow">KelolaIn</p>
         <h1>Masuk ke catatan keuangan Anda.</h1>
-        <p class="muted">Pantau saldo dan kelola transaksi pribadi dalam satu platform.</p>
+        <p class="muted">Pantau saldo dan kelola transaksi pribadi dalam satu platform. Akses dashboard, analitik, dan manajemen kategori setelah masuk. Gunakan opsi "Ingat saya" untuk login otomatis di perangkat tepercaya.</p>
         @if ($errors->any())
             <div class="error-box" role="alert">{{ $errors->first() }}</div>
         @endif

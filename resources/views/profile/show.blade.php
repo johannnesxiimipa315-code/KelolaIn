@@ -1,7 +1,7 @@
 <x-layout title="Profil | KelolaIn">
     <div class="dashboard-page profile-page">
         <div class="dashboard-topbar">
-            <div><p class="eyebrow">Pengaturan akun</p><h1>Profil.</h1><p class="page-lead">Kelola informasi akun dan keamanan akses Anda.</p></div>
+            <div><p class="eyebrow">Pengaturan akun</p><h1>Profil.</h1><p class="page-lead">Kelola informasi akun dan keamanan akses Anda di satu halaman. Perbarui nama tampilan dan alamat email yang terdaftar. Ganti kata sandi secara berkala untuk menjaga keamanan data keuangan.</p></div>
             <a class="secondary-action" href="{{ route('dashboard') }}">Kembali ke dashboard</a>
         </div>
 
