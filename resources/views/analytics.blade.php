@@ -4,7 +4,7 @@
             <div>
                 <p class="eyebrow">Analitik keuangan</p>
                 <h1>Pola pemasukan & pengeluaran.</h1>
-                <p class="page-lead">Lihat tren bulanan dan komposisi kategori untuk memahami kebiasaan belanjamu.</p>
+                <p class="page-lead">Tinjau tren bulanan dan komposisi kategori untuk memahami pola keuangan.</p>
             </div>
             <a class="secondary-action" href="{{ route('dashboard') }}">Kembali ke dashboard</a>
         </div>

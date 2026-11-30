@@ -4,7 +4,7 @@
             <div>
                 <p class="eyebrow">Ringkasan keuangan</p>
                 <h1>Halo, {{ auth()->user()->nama }}.</h1>
-                <p class="page-lead">Satu pandangan untuk memahami ke mana uangmu bergerak.</p>
+                <p class="page-lead">Ringkasan menyeluruh untuk memahami pergerakan dana Anda.</p>
             </div>
             <div class="topbar-actions">
                 <form class="period-filter dashboard-period-filter" method="get" action="{{ route('dashboard') }}"><label><span class="sr-only">Bulan</span><select name="month"><option value="1" @selected($month === 1)>Januari</option><option value="2" @selected($month === 2)>Februari</option><option value="3" @selected($month === 3)>Maret</option><option value="4" @selected($month === 4)>April</option><option value="5" @selected($month === 5)>Mei</option><option value="6" @selected($month === 6)>Juni</option><option value="7" @selected($month === 7)>Juli</option><option value="8" @selected($month === 8)>Agustus</option><option value="9" @selected($month === 9)>September</option><option value="10" @selected($month === 10)>Oktober</option><option value="11" @selected($month === 11)>November</option><option value="12" @selected($month === 12)>Desember</option></select></label><label><span class="sr-only">Tahun</span><select name="year"><option>{{ now()->year }}</option><option>{{ now()->year - 1 }}</option></select></label><button class="secondary-action" type="submit">Terapkan</button></form>

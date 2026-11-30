@@ -1,8 +1,8 @@
 <x-layout title="Masuk | KelolaIn">
     <section class="auth-card">
         <p class="eyebrow">KelolaIn</p>
-        <h1>Masuk ke catatan keuanganmu.</h1>
-        <p class="muted">Lihat saldo dan kelola transaksi pribadi dalam satu tempat.</p>
+        <h1>Masuk ke catatan keuangan Anda.</h1>
+        <p class="muted">Pantau saldo dan kelola transaksi pribadi dalam satu platform.</p>
         @if ($errors->any())
             <div class="error-box" role="alert">{{ $errors->first() }}</div>
         @endif

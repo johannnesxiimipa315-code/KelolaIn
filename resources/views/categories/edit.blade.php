@@ -1,7 +1,7 @@
 <x-layout title="Edit Kategori | KelolaIn">
     <div class="dashboard-page category-page">
         <div class="dashboard-topbar">
-            <div><p class="eyebrow">Kategori transaksi</p><h1>Edit kategori.</h1><p class="page-lead">Perbarui nama dan jenis kategori ini.</p></div>
+            <div><p class="eyebrow">Kategori transaksi</p><h1>Edit kategori.</h1><p class="page-lead">Perbarui nama dan jenis kategori yang dipilih.</p></div>
             <a class="secondary-action" href="{{ route('categories.index') }}">Kembali ke daftar</a>
         </div>
 

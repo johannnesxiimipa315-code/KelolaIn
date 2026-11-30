@@ -18,8 +18,8 @@
         <section class="landing-hero" id="mulai">
             <div class="landing-copy">
                 <p class="eyebrow">Keuangan pribadi, lebih terarah</p>
-                <h1>Uangmu lebih mudah dipahami saat semuanya tercatat.</h1>
-                <p class="landing-lead">Kelola pemasukan, pengeluaran, dan saldo pribadi dalam satu ruang yang tenang dan mudah digunakan.</p>
+                <h1>Keuangan lebih mudah dipahami saat seluruhnya tercatat.</h1>
+                <p class="landing-lead">Kelola pemasukan, pengeluaran, dan saldo pribadi dalam satu platform yang terstruktur dan mudah digunakan.</p>
                 <div class="landing-actions"><a class="primary-action" href="{{ route('register') }}">Mulai mencatat</a><a class="secondary-action" href="#fitur">Lihat fitur</a></div>
             </div>
             <div class="landing-illustration" role="img" aria-label="Ilustrasi seseorang sedang memeriksa ringkasan keuangan pribadi">

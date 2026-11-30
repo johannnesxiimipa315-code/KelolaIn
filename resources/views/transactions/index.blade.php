@@ -1,7 +1,7 @@
 <x-layout title="Transaksi | KelolaIn">
     <div class="dashboard-page transaction-page">
         <div class="dashboard-topbar">
-            <div><p class="eyebrow">Catatan transaksi</p><h1>Semua transaksi.</h1><p class="page-lead">Tambahkan setiap uang yang masuk dan keluar supaya ringkasanmu tetap jujur.</p></div>
+            <div><p class="eyebrow">Catatan transaksi</p><h1>Semua transaksi.</h1><p class="page-lead">Catat seluruh pemasukan dan pengeluaran agar laporan keuangan akurat.</p></div>
             <a class="secondary-action" href="{{ route('dashboard') }}">Kembali ke dashboard</a>
         </div>
 

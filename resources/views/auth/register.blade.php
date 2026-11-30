@@ -2,7 +2,7 @@
     <section class="auth-card">
         <p class="eyebrow">Mulai lebih teratur</p>
         <h1>Buat akun KelolaIn.</h1>
-        <p class="muted">Simpan catatan pemasukan dan pengeluaranmu dengan aman.</p>
+        <p class="muted">Simpan catatan pemasukan dan pengeluaran dengan aman dan terstruktur.</p>
         @if ($errors->any())
             <div class="error-box" role="alert"><ul>@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>
         @endif
