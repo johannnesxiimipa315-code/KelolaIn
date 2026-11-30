@@ -35,20 +35,25 @@ class AnalyticsController extends Controller
             ->whereHas('category', fn ($query) => $query->where('jenis', 'pengeluaran'))
             ->get()
             ->groupBy('kategori_id')
-            ->map(fn ($items) => ['name' => $items->first()->category->nama_kategori, 'total' => $items->sum('jumlah')])
+            ->map(fn ($items) => ['name' => $items->first()->category->nama_kategori, 'total' => $items->sum('jumlah'), 'jenis' => 'pengeluaran'])
             ->sortByDesc('total')
             ->values();
         $incomeByCategory = (clone $periodTransactions)
             ->whereHas('category', fn ($query) => $query->where('jenis', 'pemasukan'))
             ->get()
             ->groupBy('kategori_id')
-            ->map(fn ($items) => ['name' => $items->first()->category->nama_kategori, 'total' => $items->sum('jumlah')])
+            ->map(fn ($items) => ['name' => $items->first()->category->nama_kategori, 'total' => $items->sum('jumlah'), 'jenis' => 'pemasukan'])
             ->sortByDesc('total')
             ->values();
 
+        // Combined categories for single donut chart
+        $allCategories = $incomeByCategory->concat($expenseByCategory)->sortByDesc('total')->values();
+        $totalAll = $allCategories->sum('total');
+
         return view('analytics', compact(
             'month', 'year', 'income', 'expense',
-            'monthly', 'expenseByCategory', 'incomeByCategory'
+            'monthly', 'expenseByCategory', 'incomeByCategory',
+            'allCategories', 'totalAll'
         ));
     }
 }

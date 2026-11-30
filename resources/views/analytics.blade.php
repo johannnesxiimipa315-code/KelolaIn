@@ -23,8 +23,47 @@
             </section>
 
             <section class="panel category-panel">
-                <div class="panel-heading"><div><span class="panel-label">Komposisi</span><h2>Pengeluaran per kategori</h2></div></div>
-                <div class="donut-wrap"><div class="donut-chart" role="img" aria-label="Grafik pengeluaran per kategori"><span>Rp {{ number_format($expense, 0, ',', '.') }}<small>Total</small></span></div><div class="category-legend">@forelse ($expenseByCategory->take(8) as $index => $category)<div><i class="category-dot category-color-{{ $index }}"></i><span>{{ $category['name'] }}</span><strong>{{ $expense > 0 ? number_format(($category['total'] / $expense) * 100, 0) : 0 }}%</strong></div>@empty<div class="empty-chart-note">Belum ada pengeluaran pada periode ini.</div>@endforelse</div></div>
+                <div class="panel-heading"><div><span class="panel-label">Komposisi</span><h2>Semua kategori (pemasukan & pengeluaran)</h2></div></div>
+                <div class="donut-wrap">
+                    <div class="donut-chart" role="img" aria-label="Grafik komposisi semua kategori">
+                        @if ($totalAll > 0)
+                            @php
+                                $start = 0;
+                            @endphp
+                            @foreach ($allCategories->take(8) as $index => $category)
+                                @php
+                                    $pct = ($category['total'] / $totalAll) * 100;
+                                    $deg = $pct * 3.6;
+                                    $color = $category['jenis'] === 'pemasukan' 
+                                        ? ($index === 0 ? '#2764e8' : ($index === 1 ? '#79a8f5' : ($index === 2 ? '#b8cff6' : '#e8eef8')))
+                                        : ($index === 0 ? '#16866d' : ($index === 1 ? '#34a853' : ($index === 2 ? '#66bb6a' : '#a5d6a7')));
+                                @endphp
+                                <span style="--start: {{ $start }}deg; --deg: {{ $deg }}deg; --color: {{ $color }};" class="donut-slice" title="{{ $category['name'] }}: Rp {{ number_format($category['total'], 0, ',', '.') }}"></span>
+                                @php $start += $deg; @endphp
+                            @endforeach
+                            @php
+                                $remaining = 360 - $start;
+                            @endphp
+                            @if ($remaining > 0)
+                                <span style="--start: {{ $start }}deg; --deg: {{ $remaining }}deg; --color: #e8eef8;" class="donut-slice"></span>
+                            @endif
+                        @else
+                            <span style="--start: 0deg; --deg: 360deg; --color: #e8eef8;" class="donut-slice"></span>
+                        @endif
+                        <span class="donut-total">Rp {{ number_format($totalAll, 0, ',', '.') }}<small>Total</small></span>
+                    </div>
+                    <div class="category-legend">
+                        @forelse ($allCategories->take(8) as $index => $category)
+                            <div>
+                                <i class="category-dot" style="background: {{ $category['jenis'] === 'pemasukan' ? ($index === 0 ? '#2764e8' : ($index === 1 ? '#79a8f5' : ($index === 2 ? '#b8cff6' : '#e8eef8'))) : ($index === 0 ? '#16866d' : ($index === 1 ? '#34a853' : ($index === 2 ? '#66bb6a' : '#a5d6a7'))) }};"></i>
+                                <span>{{ $category['name'] }} <small>({{ ucfirst($category['jenis']) }})</small></span>
+                                <strong>{{ $totalAll > 0 ? number_format(($category['total'] / $totalAll) * 100, 1) : 0 }}%</strong>
+                            </div>
+                        @empty
+                            <div class="empty-chart-note">Belum ada data pada periode ini.</div>
+                        @endforelse
+                    </div>
+                </div>
             </section>
         </div>
 
