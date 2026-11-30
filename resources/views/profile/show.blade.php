@@ -2,7 +2,7 @@
     <div class="dashboard-page profile-page">
         <div class="dashboard-topbar">
             <div><p class="eyebrow">Pengaturan akun</p><h1>Profil.</h1><p class="page-lead">Kelola informasi akun dan keamanan kamu.</p></div>
-            <a class="secondary-action" href="{{ route('dashboard') }}">Kembali ke ringkasan</a>
+            <a class="secondary-action" href="{{ route('dashboard') }}">Kembali ke dashboard</a>
         </div>
 
         @if (session('status'))

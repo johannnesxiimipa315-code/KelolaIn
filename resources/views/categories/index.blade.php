@@ -2,7 +2,7 @@
     <div class="dashboard-page category-page">
         <div class="dashboard-topbar">
             <div><p class="eyebrow">Kategori transaksi</p><h1>Manajemen kategori.</h1><p class="page-lead">Kelola kategori pemasukan dan pengeluaran yang tersedia.</p></div>
-            <a class="secondary-action" href="{{ route('dashboard') }}">Kembali ke ringkasan</a>
+            <a class="secondary-action" href="{{ route('dashboard') }}">Kembali ke dashboard</a>
         </div>
 
         @if (session('status'))
