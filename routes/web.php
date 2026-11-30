@@ -16,8 +16,10 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
-    Route::get('/transaksi', [TransactionController::class, 'index'])->name('transactions.index');
-    Route::post('/transaksi', [TransactionController::class, 'store'])->name('transactions.store');
-    Route::delete('/transaksi/{transaction}', [TransactionController::class, 'destroy'])->name('transactions.destroy');
+Route::get('/transaksi', [TransactionController::class, 'index'])->name('transactions.index');
+Route::post('/transaksi', [TransactionController::class, 'store'])->name('transactions.store');
+Route::get('/transaksi/{transaction}/edit', [TransactionController::class, 'edit'])->name('transactions.edit');
+Route::put('/transaksi/{transaction}', [TransactionController::class, 'update'])->name('transactions.update');
+Route::delete('/transaksi/{transaction}', [TransactionController::class, 'destroy'])->name('transactions.destroy');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });

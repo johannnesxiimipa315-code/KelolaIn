@@ -46,6 +46,35 @@ class TransactionController extends Controller
         return back()->with('status', 'Transaksi berhasil ditambahkan.');
     }
 
+    public function edit(Request $request, Transaction $transaction): View
+    {
+        abort_unless($transaction->user_id === $request->user()->id, 403);
+
+        return view('transactions.edit', [
+            'transaction' => $transaction,
+            'categories' => Category::orderBy('jenis')->orderBy('nama_kategori')->get(),
+        ]);
+    }
+
+    public function update(Request $request, Transaction $transaction): RedirectResponse
+    {
+        abort_unless($transaction->user_id === $request->user()->id, 403);
+
+        $data = $request->validate([
+            'kategori_id' => ['required', 'exists:categories,id_kategori'],
+            'jumlah' => ['required', 'numeric', 'min:1', 'max:9999999999.99'],
+            'tanggal' => ['required', 'date'],
+            'keterangan' => ['nullable', 'string', 'max:255'],
+        ]);
+
+        $transaction->update($data);
+
+        return redirect()->route('transactions.index', [
+            'month' => $request->integer('month', $transaction->tanggal->month),
+            'year' => $request->integer('year', $transaction->tanggal->year),
+        ])->with('status', 'Transaksi berhasil diperbarui.');
+    }
+
     public function destroy(Request $request, Transaction $transaction): RedirectResponse
     {
         abort_unless($transaction->user_id === $request->user()->id, 403);
