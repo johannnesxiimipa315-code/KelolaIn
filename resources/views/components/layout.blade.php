@@ -37,6 +37,7 @@
                     <a href="{{ route('dashboard') }}#analitik"><span aria-hidden="true">◌</span> Analitik</a>
                     <a href="{{ route('transactions.index') }}"><span aria-hidden="true">↗</span> Transaksi</a>
                     <a href="{{ route('categories.index') }}"><span aria-hidden="true">◒</span> Kategori</a>
+                    <a href="{{ route('profile.show') }}"><span aria-hidden="true">⚙</span> Profil</a>
                 </nav>
                 <div class="sidebar-bottom">
                     <a href="{{ route('dashboard') }}#bantuan"><span aria-hidden="true">?</span> Bantuan</a>
