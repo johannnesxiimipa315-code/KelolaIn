@@ -14,12 +14,17 @@ class TransactionController extends Controller
     {
         $month = $request->integer('month', now()->month);
         $year = $request->integer('year', now()->year);
+        $categoryId = $request->filled('kategori_id') ? $request->integer('kategori_id') : null;
 
-        $transactions = $request->user()->transactions()
-            ->with('category')
+        $query = $request->user()->transactions()->with('category')
             ->whereYear('tanggal', $year)
-            ->whereMonth('tanggal', $month)
-            ->latest('tanggal')
+            ->whereMonth('tanggal', $month);
+
+        if ($categoryId) {
+            $query->where('kategori_id', $categoryId);
+        }
+
+        $transactions = $query->latest('tanggal')
             ->latest('id_transaksi')
             ->paginate(12)
             ->withQueryString();
@@ -29,6 +34,7 @@ class TransactionController extends Controller
             'categories' => Category::orderBy('jenis')->orderBy('nama_kategori')->get(),
             'month' => $month,
             'year' => $year,
+            'selectedCategoryId' => $categoryId,
         ]);
     }
 
