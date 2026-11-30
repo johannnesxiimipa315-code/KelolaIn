@@ -33,8 +33,8 @@
                     <span><strong>{{ auth()->user()->nama }}</strong><small>Ruang keuangan pribadi</small></span>
                 </div>
                 <nav class="sidebar-nav" aria-label="Navigasi utama">
-                    <a class="is-active" href="{{ route('dashboard') }}"><span aria-hidden="true">⌂</span> Ringkasan</a>
-                    <a href="{{ route('dashboard') }}#analitik"><span aria-hidden="true">◌</span> Analitik</a>
+                    <a class="is-active" href="{{ route('dashboard') }}"><span aria-hidden="true">⌂</span> Dashboard</a>
+                    <a href="{{ route('analytics') }}"><span aria-hidden="true">◌</span> Analitik</a>
                     <a href="{{ route('transactions.index') }}"><span aria-hidden="true">↗</span> Transaksi</a>
                     <a href="{{ route('categories.index') }}"><span aria-hidden="true">◒</span> Kategori</a>
                     <a href="{{ route('profile.show') }}"><span aria-hidden="true">⚙</span> Profil</a>
