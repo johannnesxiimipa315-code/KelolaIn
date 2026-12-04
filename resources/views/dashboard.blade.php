@@ -37,7 +37,11 @@
 
             <section class="panel category-panel" id="kategori">
                 <div class="panel-heading"><div><span class="panel-label">Komposisi</span><h2>Pengeluaran per kategori</h2></div><a class="text-action" href="{{ route('transactions.index') }}">Selengkapnya</a></div>
-                <div class="donut-wrap"><div class="donut-chart" role="img" aria-label="Grafik pengeluaran per kategori"><span>Rp {{ number_format($expense, 0, ',', '.') }}<small>Total</small></span></div><div class="category-legend">@forelse ($expenseByCategory->take(4) as $index => $category)<div><i class="category-dot category-color-{{ $index }}"></i><span>{{ $category['name'] }}</span><strong>{{ $expense > 0 ? number_format(($category['total'] / $expense) * 100, 0) : 0 }}%</strong></div>@empty<div class="empty-chart-note">Belum ada pengeluaran pada periode ini.</div>@endforelse</div></div>
+                @if ($expenseByCategory->isEmpty())
+                    <div class="empty-chart-note category-empty-state">Belum ada pengeluaran pada periode ini.</div>
+                @else
+                    <div class="donut-wrap"><div class="donut-chart" role="img" aria-label="Grafik pengeluaran per kategori"><span>Rp {{ number_format($expense, 0, ',', '.') }}<small>Total</small></span></div><div class="category-legend">@foreach ($expenseByCategory->take(4) as $index => $category)<div><i class="category-dot category-color-{{ $index }}"></i><span>{{ $category['name'] }}</span><strong>{{ $expense > 0 ? number_format(($category['total'] / $expense) * 100, 0) : 0 }}%</strong></div>@endforeach</div></div>
+                @endif
             </section>
         </div>
 
