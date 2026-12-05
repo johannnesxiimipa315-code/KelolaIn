@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Transaction;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class TransactionController extends Controller
@@ -47,6 +48,20 @@ class TransactionController extends Controller
             'keterangan' => ['nullable', 'string', 'max:255'],
         ]);
 
+        $category = Category::find($data['kategori_id']);
+
+        if ($category->jenis === 'pengeluaran') {
+            $saldo = DB::table('transactions')
+                ->join('categories', 'transactions.kategori_id', '=', 'categories.id_kategori')
+                ->where('transactions.user_id', $request->user()->id)
+                ->selectRaw('COALESCE(SUM(CASE WHEN categories.jenis = "pemasukan" THEN transactions.jumlah ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN categories.jenis = "pengeluaran" THEN transactions.jumlah ELSE 0 END), 0) as saldo')
+                ->value('saldo');
+
+            if ((float) $data['jumlah'] > (float) $saldo) {
+                return back()->withErrors(['jumlah' => 'Saldo tidak mencukupi. Saldo saat ini: Rp '.number_format((float) $saldo, 0, ',', '.').'.'])->withInput();
+            }
+        }
+
         $request->user()->transactions()->create($data);
 
         return back()->with('status', 'Transaksi berhasil ditambahkan.');
@@ -72,6 +87,21 @@ class TransactionController extends Controller
             'tanggal' => ['required', 'date'],
             'keterangan' => ['nullable', 'string', 'max:255'],
         ]);
+
+        $newCategory = Category::find($data['kategori_id']);
+
+        if ($newCategory->jenis === 'pengeluaran') {
+            $saldo = DB::table('transactions')
+                ->join('categories', 'transactions.kategori_id', '=', 'categories.id_kategori')
+                ->where('transactions.user_id', $request->user()->id)
+                ->where('transactions.id_transaksi', '!=', $transaction->id_transaksi)
+                ->selectRaw('COALESCE(SUM(CASE WHEN categories.jenis = "pemasukan" THEN transactions.jumlah ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN categories.jenis = "pengeluaran" THEN transactions.jumlah ELSE 0 END), 0) as saldo')
+                ->value('saldo');
+
+            if ((float) $data['jumlah'] > (float) $saldo) {
+                return back()->withErrors(['jumlah' => 'Saldo tidak mencukupi. Saldo saat ini: Rp '.number_format((float) $saldo, 0, ',', '.').'.'])->withInput();
+            }
+        }
 
         $transaction->update($data);
 

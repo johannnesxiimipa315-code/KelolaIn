@@ -9,6 +9,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (app()->environment('testing')) {
+            return;
+        }
+
         $categories = [
             ['nama_kategori' => 'Uang Saku', 'jenis' => 'pemasukan'],
             ['nama_kategori' => 'Beasiswa', 'jenis' => 'pemasukan'],

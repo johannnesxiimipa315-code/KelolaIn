@@ -14,6 +14,17 @@ class TransactionTest extends TestCase
     public function test_authenticated_user_can_add_and_view_a_transaction(): void
     {
         $user = User::factory()->create();
+        $incomeCategory = Category::create([
+            'nama_kategori' => 'Gaji Part-time',
+            'jenis' => 'pemasukan',
+        ]);
+        $user->transactions()->create([
+            'kategori_id' => $incomeCategory->id_kategori,
+            'jumlah' => 100000,
+            'tanggal' => '2026-11-20',
+            'keterangan' => 'Gaji bulan ini',
+        ]);
+
         $category = Category::create([
             'nama_kategori' => 'Makan',
             'jenis' => 'pengeluaran',
@@ -64,6 +75,17 @@ class TransactionTest extends TestCase
     public function test_authenticated_user_can_edit_own_transaction(): void
     {
         $user = User::factory()->create();
+        $incomeCategory = Category::create([
+            'nama_kategori' => 'Gaji Part-time',
+            'jenis' => 'pemasukan',
+        ]);
+        $user->transactions()->create([
+            'kategori_id' => $incomeCategory->id_kategori,
+            'jumlah' => 100000,
+            'tanggal' => '2026-11-20',
+            'keterangan' => 'Gaji bulan ini',
+        ]);
+
         $category1 = Category::create(['nama_kategori' => 'Makan', 'jenis' => 'pengeluaran']);
         $category2 = Category::create(['nama_kategori' => 'Transportasi', 'jenis' => 'pengeluaran']);
         $transaction = $user->transactions()->create([
